@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: inzutrack-family-tracker
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: inzutrack-data
+      mountPath: /data
+      sizeGB: 1
