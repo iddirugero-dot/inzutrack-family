@@ -113,13 +113,19 @@ export const ReportsSettingsPage: React.FC<ReportsSettingsPageProps> = ({
         ? 'Clear all contributions and expenses to start fresh? Your sibling names, phases, and rental units will remain.'
         : 'Reset everything back to the original 50M RWF sample family dataset?';
     if (!window.confirm(msg)) return;
-    await api.resetData(mode);
-    setSaveMsg(
-      mode === 'clear_transactions'
-        ? 'Cleared all transactions. Ready for your real family data.'
-        : 'Sample dataset restored.'
-    );
-    onRefresh();
+    setErrorMsg(null);
+    setSaveMsg(null);
+    try {
+      await api.resetData(mode);
+      setSaveMsg(
+        mode === 'clear_transactions'
+          ? 'Cleared all transactions. Ready for your real family data.'
+          : 'Sample dataset restored.'
+      );
+      onRefresh();
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Failed to reset data.');
+    }
   };
 
   const { summary, siblings, phases } = dashboard;

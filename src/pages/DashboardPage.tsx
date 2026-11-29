@@ -46,6 +46,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   const { settings, summary, siblings, phases, monthlySeries, pendingQueue, recentActivity } = data;
   const [busyId, setBusyId] = useState<string | null>(null);
   const [resetBusy, setResetBusy] = useState(false);
+  const [resetError, setResetError] = useState<string | null>(null);
 
   const contribPct =
     summary.totalTarget > 0 ? Math.min(100, Math.round((summary.totalContributed / summary.totalTarget) * 1000) / 10) : 0;
@@ -98,9 +99,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       return;
     }
     setResetBusy(true);
+    setResetError(null);
     try {
       await api.resetData('clear_transactions');
       onRefresh();
+    } catch (err) {
+      setResetError(err instanceof Error ? err.message : 'Failed to clear sample data.');
     } finally {
       setResetBusy(false);
     }
@@ -108,6 +112,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
   return (
     <div className="space-y-6">
+      {resetError && (
+        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
+          {resetError}
+        </div>
+      )}
       {settings?.is_sample_data === 1 && (
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">

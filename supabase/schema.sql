@@ -159,14 +159,14 @@ DECLARE
   p1 BIGINT; p2 BIGINT; p3 BIGINT; p4 BIGINT; p5 BIGINT; p6 BIGINT; p7 BIGINT; p8 BIGINT;
   u1 BIGINT; u2 BIGINT; u3 BIGINT; u4 BIGINT;
 BEGIN
-  DELETE FROM public.sessions;
-  DELETE FROM public.tasks;
-  DELETE FROM public.expenses;
-  DELETE FROM public.contributions;
-  DELETE FROM public.rental_units;
-  DELETE FROM public.phases;
-  DELETE FROM public.siblings;
-  DELETE FROM public.project_settings;
+  DELETE FROM public.sessions WHERE true;
+  DELETE FROM public.tasks WHERE true;
+  DELETE FROM public.expenses WHERE true;
+  DELETE FROM public.contributions WHERE true;
+  DELETE FROM public.rental_units WHERE true;
+  DELETE FROM public.phases WHERE true;
+  DELETE FROM public.siblings WHERE true;
+  DELETE FROM public.project_settings WHERE true;
 
   INSERT INTO public.project_settings (
     id, project_name, location, currency, total_target_budget,
@@ -1389,14 +1389,14 @@ BEGIN
     RAISE EXCEPTION 'Invalid backup file structure.';
   END IF;
 
-  DELETE FROM public.sessions;
-  DELETE FROM public.tasks;
-  DELETE FROM public.expenses;
-  DELETE FROM public.contributions;
-  DELETE FROM public.rental_units;
-  DELETE FROM public.phases;
-  DELETE FROM public.siblings;
-  DELETE FROM public.project_settings;
+  DELETE FROM public.sessions WHERE true;
+  DELETE FROM public.tasks WHERE true;
+  DELETE FROM public.expenses WHERE true;
+  DELETE FROM public.contributions WHERE true;
+  DELETE FROM public.rental_units WHERE true;
+  DELETE FROM public.phases WHERE true;
+  DELETE FROM public.siblings WHERE true;
+  DELETE FROM public.project_settings WHERE true;
 
   INSERT INTO public.project_settings (
     id, project_name, location, currency, total_target_budget,
@@ -1520,11 +1520,11 @@ BEGIN
   v_user := public._inzutrack_require_user(p_token);
 
   IF p_mode = 'clear_transactions' THEN
-    DELETE FROM public.expenses;
-    DELETE FROM public.contributions;
-    UPDATE public.phases SET status = 'not_started';
-    UPDATE public.tasks SET is_completed = 0;
-    UPDATE public.rental_units SET status = 'planning', progress_pct = 0;
+    DELETE FROM public.expenses WHERE true;
+    DELETE FROM public.contributions WHERE true;
+    UPDATE public.phases SET status = 'not_started' WHERE true;
+    UPDATE public.tasks SET is_completed = 0 WHERE true;
+    UPDATE public.rental_units SET status = 'planning', progress_pct = 0 WHERE true;
     UPDATE public.project_settings SET is_sample_data = 0, updated_at = now() WHERE id = 1;
     RETURN jsonb_build_object('ok', true, 'mode', p_mode);
   ELSIF p_mode = 'load_sample' THEN
